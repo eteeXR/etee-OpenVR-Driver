@@ -30,7 +30,7 @@
         "left_z_offset_rotation": 0.0
     },
     "etee_app_pose_offset_settings": {
-        "profile_count": 6,
+        "profile_count": 7,
 
         "profile0_process_name": "hlvr.exe",
         "profile0_enabled": true,
@@ -149,7 +149,27 @@
         
         "profile5_right_y_offset_rotation": 0.0,
         "profile5_right_z_offset_position": 0.0,
-        "profile5_right_z_offset_rotation": 0.0
+        "profile5_right_z_offset_rotation": 0.0,
+
+
+        "profile6_process_name": "vertigo2.exe",
+        "profile6_enabled": true,
+
+        "profile6_right_x_offset_position": 0.0,
+        "profile6_right_y_offset_position": 0.0,
+        "profile6_right_z_offset_position": 0.0,
+
+        "profile6_right_x_offset_rotation": 45.0,
+        "profile6_right_y_offset_rotation": 0.0,
+        "profile6_right_z_offset_rotation": 0.0,
+
+        "profile6_left_x_offset_position": 0.0,
+        "profile6_left_y_offset_position": 0.0,
+        "profile6_left_z_offset_position": 0.0,
+
+        "profile6_left_x_offset_rotation": -45.0,
+        "profile6_left_y_offset_rotation": 0.0,
+        "profile6_left_z_offset_rotation": 0.0
     },
     "etee_back_tracker_pose_settings": {
         "right_x_offset_position": -0.46,
