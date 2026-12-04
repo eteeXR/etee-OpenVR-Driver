@@ -328,15 +328,15 @@ vr::EVRInitError EteeDeviceDriver::Activate(uint32_t unObjectId) {
     return vr::VRInitError_Driver_Failed;
   }
 
-  m_isActive = true;
-
-  StartDevice();
-
+  // Initialize and publish the skeleton before the input thread can read or update it.
   m_boneAnimator->LoadDefaultSkeletonByHand(m_handTransforms, isRightHand);
 
   // SteamVR wants input at startup for skeletons
   UpdateSkeletonComponentSafe(vr::VRSkeletalMotionRange_WithoutController);
   UpdateSkeletonComponentSafe(vr::VRSkeletalMotionRange_WithController);
+
+  m_isActive = true;
+  StartDevice();
 
   return vr::VRInitError_None;
 }

@@ -182,10 +182,15 @@ void ControllerPose::DiscoverTrackedDevice() {
   }
 };
 
-vr::TrackedDevicePose_t ControllerPose::GetTrackerPose() {
+bool ControllerPose::TryGetTrackerPose(vr::TrackedDevicePose_t& trackerPose) {
+  // Use one snapshot so a concurrent tracker assignment cannot change the index after validation.
+  const int trackerId = m_shadowTrackerId.load();
+  if (trackerId < 0 || trackerId >= static_cast<int>(vr::k_unMaxTrackedDeviceCount)) return false;
+
   vr::TrackedDevicePose_t trackedDevicePoses[vr::k_unMaxTrackedDeviceCount];
   vr::VRServerDriverHost()->GetRawTrackedDevicePoses(0, trackedDevicePoses, vr::k_unMaxTrackedDeviceCount);
-  return trackedDevicePoses[m_shadowTrackerId];
+  trackerPose = trackedDevicePoses[trackerId];
+  return true;
 }
 
 vr::DriverPose_t ControllerPose::GetStatusPose() {
@@ -201,9 +206,8 @@ vr::DriverPose_t ControllerPose::UpdatePose() {
   pose.qDriverFromHeadRotation.w = 1;
   pose.qWorldFromDriverRotation.w = 1;
 
-  vr::TrackedDevicePose_t trackerPose = GetTrackerPose();
-
-  if (m_shadowTrackerId < 0) {
+  vr::TrackedDevicePose_t trackerPose{};
+  if (!TryGetTrackerPose(trackerPose)) {
     DiscoverTrackedDevice();
 
     return GetStatusPose();
@@ -231,12 +235,22 @@ vr::DriverPose_t ControllerPose::UpdatePose() {
   vr::HmdVector3_t finalPosition = controllerPosition;
   vr::HmdQuaternion_t finalRotation = controllerRotation;
 
+  bool appOffsetEnabled;
+  vr::HmdVector3_t appOffsetVector;
+  vr::HmdQuaternion_t appAngleOffsetQuaternion;
+  {
+    std::lock_guard<std::mutex> lock(m_appOffsetMutex);
+    appOffsetEnabled = m_activeAppOffsetEnabled;
+    appOffsetVector = m_activeAppOffsetVector;
+    appAngleOffsetQuaternion = m_activeAppAngleOffsetQuaternion;
+  }
+
   // Compensates a known per-game hand-anchoring offset; no-op unless a matching profile is armed (see
   // LoadAppOffsetProfiles), and suppressed while the dashboard is open so the rendermodel shows the
   // controller's true position there instead of the in-game compensated one.
-  if (m_activeAppOffsetEnabled && !m_dashboardVisible) {
-    finalPosition = finalPosition + (m_activeAppOffsetVector * -trackerToWorld * finalRotation);
-    finalRotation = finalRotation * m_activeAppAngleOffsetQuaternion;
+  if (appOffsetEnabled && !m_dashboardVisible) {
+    finalPosition = finalPosition + (appOffsetVector * -trackerToWorld * finalRotation);
+    finalRotation = finalRotation * appAngleOffsetQuaternion;
   }
 
   pose.vecPosition[0] = finalPosition.v[0];
@@ -283,22 +297,28 @@ void ControllerPose::OnSceneApplicationChanged(uint32_t pid) {
   if (!m_appOffsetProfilesLoaded) LoadAppOffsetProfiles();
 
   const std::string processName = GetProcessExecutableName(pid);
-  const bool wasEnabled = m_activeAppOffsetEnabled;
-  m_activeAppOffsetEnabled = false;
+  AppPoseOffsetProfile selectedProfile;
 
   for (const AppPoseOffsetProfile& profile : m_appOffsetProfiles) {
     if (profile.enabled && profile.processName == processName) {
-      m_activeAppOffsetEnabled = true;
-      m_activeAppOffsetVector = profile.offsetVector;
-      m_activeAppAngleOffsetQuaternion = profile.angleOffsetQuaternion;
+      selectedProfile = profile;
       break;
     }
   }
 
-  if (m_activeAppOffsetEnabled != wasEnabled) {
+  bool wasEnabled;
+  {
+    std::lock_guard<std::mutex> lock(m_appOffsetMutex);
+    wasEnabled = m_activeAppOffsetEnabled;
+    m_activeAppOffsetEnabled = selectedProfile.enabled;
+    m_activeAppOffsetVector = selectedProfile.offsetVector;
+    m_activeAppAngleOffsetQuaternion = selectedProfile.angleOffsetQuaternion;
+  }
+
+  if (selectedProfile.enabled != wasEnabled) {
     DriverLog(
         "Per-app pose offset %s for process '%s'",
-        m_activeAppOffsetEnabled ? "armed" : "disarmed",
+        selectedProfile.enabled ? "armed" : "disarmed",
         processName.c_str());
   }
 }

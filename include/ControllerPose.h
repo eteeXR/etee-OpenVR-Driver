@@ -2,6 +2,7 @@
 #include <openvr_driver.h>
 
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -41,7 +42,7 @@ class ControllerPose {
   void DiscoverTrackedDevice();
   void LoadAppOffsetProfiles();
 
-  vr::TrackedDevicePose_t GetTrackerPose();
+  bool TryGetTrackerPose(vr::TrackedDevicePose_t& trackerPose);
   std::atomic<int> m_shadowTrackerId;
   
   std::atomic<bool> m_trackerIsEteeTracker;
@@ -53,6 +54,8 @@ class ControllerPose {
 
   bool m_appOffsetProfilesLoaded = false;
   std::vector<AppPoseOffsetProfile> m_appOffsetProfiles;
+  // Guards the active flag, position and rotation as one consistent profile.
+  std::mutex m_appOffsetMutex;
   bool m_activeAppOffsetEnabled = false;
   vr::HmdVector3_t m_activeAppOffsetVector{0, 0, 0};
   vr::HmdQuaternion_t m_activeAppAngleOffsetQuaternion{1, 0, 0, 0};
