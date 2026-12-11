@@ -240,8 +240,13 @@ const char* const* DeviceProvider::GetInterfaceVersions() {
 void DeviceProvider::RunFrame() {
   vr::VREvent_t pEvent{};
   while (vr::VRServerDriverHost()->PollNextEvent(&pEvent, sizeof(pEvent))) {
-    if (m_leftHand != nullptr && m_leftHand->IsActive()) m_leftHand->OnVREvent(pEvent);
-    if (m_rightHand != nullptr && m_rightHand->IsActive()) m_rightHand->OnVREvent(pEvent);
+    // Controller objects exist before dongle connection and retain their pose state across reconnects.
+    // Keep that state current even while inactive; device-specific events still require activation.
+    const bool isPoseStateEvent = pEvent.eventType == vr::VREvent_SceneApplicationChanged ||
+                                  pEvent.eventType == vr::VREvent_DashboardActivated ||
+                                  pEvent.eventType == vr::VREvent_DashboardDeactivated;
+    if (m_leftHand != nullptr && (isPoseStateEvent || m_leftHand->IsActive())) m_leftHand->OnVREvent(pEvent);
+    if (m_rightHand != nullptr && (isPoseStateEvent || m_rightHand->IsActive())) m_rightHand->OnVREvent(pEvent);
   }
 }
 

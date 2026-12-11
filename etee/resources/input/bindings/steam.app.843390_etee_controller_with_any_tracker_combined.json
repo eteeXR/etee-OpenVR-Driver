@@ -1,0 +1,418 @@
+{
+   "action_manifest_version": 0,
+   "alias_info": {},
+   "app_key": "steam.app.843390",
+   "bindings": {
+      "/actions/default": {
+         "chords": [],
+         "haptics": [
+            {
+               "output": "/actions/default/out/haptic",
+               "path": "/user/hand/left/output/haptic"
+            },
+            {
+               "output": "/actions/default/out/haptic",
+               "path": "/user/hand/right/output/haptic"
+            }
+         ],
+         "poses": [
+            {
+               "output": "none",
+               "path": "/user/hand/left/pose/raw"
+            },
+            {
+               "output": "none",
+               "path": "/user/hand/right/pose/raw"
+            },
+            {
+               "output": "/actions/default/in/pose",
+               "path": "/user/hand/left/pose/vrchat"
+            },
+            {
+               "output": "/actions/default/in/pose",
+               "path": "/user/hand/right/pose/vrchat"
+            },
+            {
+               "output": "none",
+               "path": "/user/hand/left/pose/base"
+            },
+            {
+               "output": "none",
+               "path": "/user/hand/right/pose/base"
+            }
+         ],
+         "skeleton": [
+            {
+               "output": "/actions/default/in/skeletonlefthand",
+               "path": "/user/hand/left/input/skeleton/left"
+            },
+            {
+               "output": "/actions/default/in/skeletonrighthand",
+               "path": "/user/hand/right/input/skeleton/right"
+            }
+         ],
+         "sources": [
+            {
+               "inputs": {
+                  "position": {
+                     "output": "/actions/default/in/move"
+                  }
+               },
+               "mode": "trackpad",
+               "path": "/user/hand/left/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/default/in/jump"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/left/input/slider_up"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/default/in/jump"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/right/input/slider_up"
+            },
+            {
+               "inputs": {
+                  "east": {
+                     "output": "/actions/default/in/snapturnr"
+                  },
+                  "west": {
+                     "output": "/actions/default/in/snapturnl"
+                  },
+                  "north": {
+                     "output": "/actions/default/in/uncrouch"
+                  },
+                  "south": {
+                     "output": "/actions/default/in/crouch"
+                  }
+               },
+               "mode": "dpad",
+               "parameters": {
+                  "deadzone_pct": "70",
+                  "overlap_pct": "5",
+                  "sub_mode": "click"
+               },
+               "path": "/user/hand/right/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "position": {
+                     "output": "/actions/default/in/smoothturn"
+                  }
+               },
+               "mode": "trackpad",
+               "parameters": {
+                  "deadzone_pct": "45"
+               },
+               "path": "/user/hand/right/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "grab": {
+                     "output": "/actions/default/in/grabgrip"
+                  }
+               },
+               "mode": "grab",
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "force": {
+                     "output": "/actions/default/in/squish"
+                  }
+               },
+               "mode": "force_sensor",
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/squeezegrab"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "click_deactivate_threshold": "0.15",
+                  "force_input": "force",
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/interactui"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/left/input/pinch"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/grabpinch"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/left/input/pinch"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/hairtrigger"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "click_activate_threshold": "0.1",
+                  "click_deactivate_threshold": "0.05"
+               },
+               "path": "/user/hand/left/input/pinch"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/default/in/visualtrigger"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/left/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/grabpinch"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/fire"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "click_activate_threshold": "0.8",
+                  "click_deactivate_threshold": "0.7",
+                  "force_input": "value",
+                  "haptic_amplitude": "0.4"
+               },
+               "path": "/user/hand/left/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/reload"
+                  },
+                  "long": {
+                     "output": "/actions/default/in/switchweapon"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/proximity",
+               "parameters": {
+                  "force_input": "click"
+               }
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/teleport"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/slider_down"
+            },
+            {
+               "inputs": {
+                  "grab": {
+                     "output": "/actions/default/in/grabgrip"
+                  }
+               },
+               "mode": "grab",
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "force": {
+                     "output": "/actions/default/in/squish"
+                  }
+               },
+               "mode": "force_sensor",
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/squeezegrab"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "click_deactivate_threshold": "0.15",
+                  "force_input": "force",
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/interactui"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/right/input/pinch"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/grabpinch"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/right/input/pinch"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/hairtrigger"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "click_activate_threshold": "0.1",
+                  "click_deactivate_threshold": "0.05"
+               },
+               "path": "/user/hand/right/input/pinch"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/default/in/visualtrigger"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/right/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/grabpinch"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/fire"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "click_activate_threshold": "0.8",
+                  "click_deactivate_threshold": "0.7",
+                  "force_input": "value",
+                  "haptic_amplitude": "0.4"
+               },
+               "path": "/user/hand/right/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/reload"
+                  },
+                  "long": {
+                     "output": "/actions/default/in/switchweapon"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/right/input/proximity",
+               "parameters": {
+                  "force_input": "click"
+               }
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/default/in/teleport"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/right/input/slider_down"
+            },
+            {
+               "inputs": {
+                  "long": {
+                     "output": "/actions/default/in/menu"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "force_input": "click",
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/left/input/finger/thumb"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/default/in/reload"
+                  },
+                  "long": {
+                     "output": "/actions/default/in/switchweapon"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "force_input": "click",
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/right/input/finger/thumb"
+            }
+         ]
+      }
+   },
+   "category": "steamvr_input",
+   "controller_type": "etee_controller",
+   "description": "Official Vertigo 2 bindings for etee Controllers. Supports smooth locomotion and teleportation. Hold the left thumb-finger click to open the menu. Hold the right thumb-finger click for weapon selection; double-click it to eject the magazine. Enable smooth locomotion in-game to use both movement methods.",
+   "interaction_profile": "",
+   "name": "[ANY TRACKER] Default Vertigo 2 configuration for etee Controller",
+   "options": {
+      "compatibility_mode": true,
+      "simulate_hmd": true,
+      "simulate_rendermodel": false,
+      "simulated_controller_type": "knuckles"
+   },
+   "simulated_actions": []
+}
