@@ -416,6 +416,10 @@
 		},
 		{
 			"app_key": "steam.app.843390",
+			"binding_url": "bindings/steam.app.843390_etee_controller_with_any_tracker_combined.json"
+		},
+		{
+			"app_key": "steam.app.843390",
 			"binding_url": "bindings/steam.app.843390_etee_controller_with_any_tracker_righthand_locomotion.json"
 		},
 		{
