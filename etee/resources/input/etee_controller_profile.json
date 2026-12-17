@@ -327,6 +327,10 @@
 			"binding_url": "bindings/steam.app.823500_etee_controller_with_any_tracker.json"
 		},
 		{
+			"app_key": "steam.app.342180",
+			"binding_url": "bindings/steam.app.342180_etee_controller_with_any_tracker.json"
+		},
+		{
 			"app_key": "steam.app.620980",
 			"binding_url": "bindings/steam.app.620980_etee_controller_with_any_tracker.json"
 		},

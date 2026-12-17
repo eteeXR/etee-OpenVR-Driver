@@ -1,0 +1,270 @@
+{
+   "action_manifest_version": 0,
+   "alias_info": {},
+   "bindings": {
+      "/actions/arizona": {
+         "chords": [],
+         "haptics": [],
+         "poses": [],
+         "skeleton": [],
+         "sources": []
+      },
+      "/actions/slidinglocomotion": {
+         "haptics": [
+            {
+               "output": "/actions/slidinglocomotion/out/defaultrumble",
+               "path": "/user/hand/left/output/haptic"
+            },
+            {
+               "output": "/actions/slidinglocomotion/out/defaultrumble",
+               "path": "/user/hand/right/output/haptic"
+            }
+         ],
+         "poses": [
+            {
+               "output": "/actions/slidinglocomotion/in/pose",
+               "path": "/user/hand/left/pose/raw"
+            },
+            {
+               "output": "/actions/slidinglocomotion/in/pose",
+               "path": "/user/hand/right/pose/raw"
+            }
+         ],
+         "sources": [
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/slidinglocomotion/in/grab"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/slidinglocomotion/in/grab"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0"
+               },
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/slidinglocomotion/in/shoot"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/left/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/slidinglocomotion/in/shoot"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/right/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/slidinglocomotion/in/sprint"
+                  },
+                  "position": {
+                     "output": "/actions/slidinglocomotion/in/moveaxes"
+                  }
+               },
+               "mode": "trackpad",
+               "path": "/user/hand/left/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "position": {
+                     "output": "/actions/slidinglocomotion/in/moveaxes"
+                  }
+               },
+               "mode": "trackpad",
+               "path": "/user/hand/right/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/slidinglocomotion/in/eject"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "force_input": "click"
+               },
+               "path": "/user/hand/left/input/finger/thumb"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/slidinglocomotion/in/eject"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "force_input": "click"
+               },
+               "path": "/user/hand/right/input/finger/thumb"
+            }
+         ],
+         "skeleton": [
+            {
+               "output": "/actions/slidinglocomotion/in/skeletonleft",
+               "path": "/user/hand/left/input/skeleton/left"
+            },
+            {
+               "output": "/actions/slidinglocomotion/in/skeletonright",
+               "path": "/user/hand/right/input/skeleton/right"
+            }
+         ]
+      },
+      "/actions/teleport": {
+         "chords": [],
+         "haptics": [
+            {
+               "output": "/actions/teleport/out/defaultrumble",
+               "path": "/user/hand/left/output/haptic"
+            },
+            {
+               "output": "/actions/teleport/out/defaultrumble",
+               "path": "/user/hand/right/output/haptic"
+            }
+         ],
+         "poses": [
+            {
+               "output": "/actions/teleport/in/pose",
+               "path": "/user/hand/left/pose/raw"
+            },
+            {
+               "output": "/actions/teleport/in/pose",
+               "path": "/user/hand/right/pose/raw"
+            }
+         ],
+         "skeleton": [
+            {
+               "output": "/actions/teleport/in/skeletonleft",
+               "path": "/user/hand/left/input/skeleton/left"
+            },
+            {
+               "output": "/actions/teleport/in/skeletonright",
+               "path": "/user/hand/right/input/skeleton/right"
+            }
+         ],
+         "sources": [
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/teleport/in/grab"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/grip"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/teleport/in/teleport"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/left/input/slider_up"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/teleport/in/shoot"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/left/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "position": {
+                     "output": "/actions/teleport/in/moveaxes"
+                  },
+                  "touch": {
+                     "output": "/actions/teleport/in/thumbtouch"
+                  }
+               },
+               "mode": "trackpad",
+               "path": "/user/hand/left/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "click": {
+                     "output": "/actions/teleport/in/grab"
+                  }
+               },
+               "mode": "button",
+               "path": "/user/hand/right/input/grip"
+            },
+            {
+               "inputs": {
+                  "position": {
+                     "output": "/actions/teleport/in/moveaxes"
+                  },
+                  "touch": {
+                     "output": "/actions/teleport/in/thumbtouch"
+                  }
+               },
+               "mode": "trackpad",
+               "path": "/user/hand/right/input/thumbpad"
+            },
+            {
+               "inputs": {
+                  "pull": {
+                     "output": "/actions/teleport/in/shoot"
+                  }
+               },
+               "mode": "trigger",
+               "path": "/user/hand/right/input/finger/index"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/teleport/in/eject"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "force_input": "click"
+               },
+               "path": "/user/hand/left/input/finger/thumb"
+            },
+            {
+               "inputs": {
+                  "double": {
+                     "output": "/actions/teleport/in/eject"
+                  }
+               },
+               "mode": "button",
+               "parameters": {
+                  "haptic_amplitude": "0",
+                  "force_input": "click"
+               },
+               "path": "/user/hand/right/input/finger/thumb"
+            }
+         ]
+      }
+   },
+   "category": "steamvr_input",
+   "controller_type": "etee_controller",
+   "description": "Official Arizona Sunshine VR Legacy bindings for etee Controllers. Squeeze the index finger to shoot and grip to grab. Double-click either thumb finger to eject the magazine. Enable smooth locomotion in-game for left trackpad movement and right trackpad turning; left trackpad click activates sprint. In teleport mode, use the left upper slider to teleport. Access the pause menu on the wrist watch.",
+   "name": "[ANY TRACKER] Default Arizona Sunshine VR Legacy configuration for etee Controller",
+   "options": {},
+   "simulated_actions": [],
+   "app_key": "steam.app.342180"
+}
