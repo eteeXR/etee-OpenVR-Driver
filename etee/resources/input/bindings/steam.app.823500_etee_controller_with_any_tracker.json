@@ -317,29 +317,29 @@
             {
                "inputs" : {
                   "click" : {
-                     "output" : "/actions/default/in/bclick"
-                  }
-               },
-               "mode" : "button",
-               "path" : "/user/hand/left/input/proximity"
-            },
-            {
-               "inputs" : {
-                  "double" : {
                      "output" : "/actions/default/in/aclick"
                   }
                },
-               "mode" : "button",
+               "mode" : "toggle_button",
                "path" : "/user/hand/left/input/slider_up"
             },
             {
                "inputs" : {
-                  "double" : {
+                  "click" : {
                      "output" : "/actions/default/in/aclick"
                   }
                },
                "mode" : "button",
                "path" : "/user/hand/right/input/slider_up"
+            },
+            {
+               "inputs" : {
+                  "click" : {
+                     "output" : "/actions/default/in/bclick"
+                  }
+               },
+               "mode" : "button",
+               "path" : "/user/hand/left/input/proximity"
             }
          ]
       },
@@ -459,9 +459,9 @@
    },
    "category" : "steamvr_input",
    "controller_type" : "etee_controller",
-   "description" : "Version 3_1: Official BONEWORKS bindings for etee Controllers. While in-game, press the System Button and select 'Show Controls' in the bottom left to view controller layout.",
+   "description" : "Official BONEWORKS bindings for etee Controllers. Press and hold (then release) the upper right slider to jump. Press the upper left slider to toggle slow time. Double-tap the bottom of the right trackpad to crouch.",
    "interaction_profile" : "",
-   "name" : "Default BONEWORKS configuration for etee Controller [ANY TRACKER]",
+   "name" : "[ANY TRACKER] Default BONEWORKS configuration for etee Controller",
    "options" : {
       "simulate_hmd" : false,
       "simulated_controller_type" : "knuckles"
